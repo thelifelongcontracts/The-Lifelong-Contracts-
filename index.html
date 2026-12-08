@@ -35,8 +35,8 @@ body{background:#FFF8F0;color:#222}
 <p>One Match. One Life. One Promise.<br>For the whole world - Love + Arranged, Together.</p>
 </div>
 
-<a class="btn btn-pink" href="#">💍 Find Your Lifelong Partner →</a>
-<a class="btn btn-white" href="#">📅 Check Your Marriage Date</a>
+<a class="btn btn-pink" href="#partner">💍 Find Your Lifelong Partner →</a>
+<a class="btn btn-white" href="#marriage">📅 Check Your Marriage Date</a>
 
 <div class="cards">
 <div class="card"><div style="font-size:28px">❤️</div><b>Love Marriage</b><p>Find love, then family</p></div>
@@ -57,7 +57,54 @@ body{background:#FFF8F0;color:#222}
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,ml,ta,te,bn,ur,ar,es,fr,de,pt,ru,zh-CN,ja,ko,it,tr,nl,pl,id,ms,th,vi,fil,sw,ha,am,ne,si,pa,gu,or,mr,kn,as,sa',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
 </script>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+ <div id="marriage" style="background:#fff;margin:16px;padding:20px;border-radius:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06)">
+<h2>📅 Check Your Marriage Date</h2>
+<p style="color:#666;margin:10px 0">Enter your birth date:</p>
+<input id="dob" type="date" style="padding:12px;border-radius:12px;border:2px solid #eee;width:100%;font-size:16px">
+<button onclick="calcMarriage()" style="background:#E11D48;color:#fff;border:none;padding:14px;width:100%;border-radius:14px;font-weight:800;font-size:17px;margin-top:12px">Check My Marriage Date 💍</button>
+<p id="marriageResult" style="margin-top:14px;font-weight:800;font-size:18px;color:#E11D48"></p>
+</div>
+<script>
+function calcMarriage(){
+  var dob=document.getElementById('dob').value;
+  if(!dob){document.getElementById('marriageResult').innerText='Please select your birth date first!';return;}
+  var birth=new Date(dob); var marryAge=24+Math.floor(Math.random()*6);
+  var marryYear=birth.getFullYear()+marryAge;
+  document.getElementById('marriageResult').innerText='💍 Your Marriage Year: '+marryYear+' (Age '+marryAge+') - Your Lifelong Contract Begins!';
+}
+</script>
+ <div id="partner" style="background:#111;color:#fff;margin:16px;padding:22px;border-radius:18px;text-align:center">
+<h2>💍 Find Your Lifelong Partner</h2>
+<p style="color:#ccc;margin:10px 0;font-size:14px">Answer 3 questions, we will show your perfect match type!</p>
+
+<p style="text-align:left;margin-top:14px;font-weight:700">1. What kind of marriage do you want?</p>
+<select id="q1" style="width:100%;padding:12px;border-radius:12px;margin-top:6px"><option>Love Marriage ❤️</option><option>Arranged Marriage 👨‍👩‍👧</option><option>Love + Family Both 💍</option></select>
+
+<p style="text-align:left;margin-top:14px;font-weight:700">2. What matters most to you?</p>
+<select id="q2" style="width:100%;padding:12px;border-radius:12px;margin-top:6px"><option>Kind Heart 💖</option><option>Good Job / Money 💼</option><option>Good Family 👨‍👩‍👧</option><option>Fun & Understanding 😊</option></select>
+
+<p style="text-align:left;margin-top:14px;font-weight:700">3. Where should your partner be from?</p>
+<select id="q3" style="width:100%;padding:12px;border-radius:12px;margin-top:6px"><option>Same Country 🌍</option><option>Any Country in World 🌎</option><option>Same Culture 🛕</option></select>
+
+<button onclick="findPartner()" style="background:#E11D48;color:#fff;border:none;padding:14px;width:100%;border-radius:14px;font-weight:800;font-size:17px;margin-top:16px">Show My Lifelong Partner ✨</button>
+<p id="partnerResult" style="margin-top:16px;font-weight:800;font-size:18px;line-height:1.4"></p>
+</div>
+<script>
+function findPartner(){
+  var q1=document.getElementById('q1').value;
+  var q2=document.getElementById('q2').value;
+  var q3=document.getElementById('q3').value;
+  var types=[
+    "💖 Your Perfect Match: A Kind, Caring Soulmate who will stand with you for life! Your Contract Type: LOVE + TRUST",
+    "🌍 Your Perfect Match: A World Partner - Open-minded, from Any Country, who respects your culture! Your Contract Type: WORLD LOVE",
+    "👨‍👩‍👧 Your Perfect Match: A Family-Loving Partner, approved by family, loved by you! Your Contract Type: FAMILY FOREVER",
+    "✨ Your Perfect Match: A Best Friend + Life Partner - Fun, Understanding, Forever! Your Contract Type: FRIENDSHIP FOREVER"
+  ];
+  var pick=types[Math.floor(Math.random()*types.length)];
+  document.getElementById('partnerResult').innerText=pick + "\n\nYou chose: " + q1 + " | " + q2 + " | " + q3;
+}
+</script>
 </body>
 </html>
-</body>
-                                                                      </html>
+
+                                                                      
