@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Find Your Lifelong Partner</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#FFF8F0;padding:16px}.back{color:#E11D48;font-weight:800;text-decoration:none}.box{background:#111;color:#fff;padding:22px;border-radius:18px;margin-top:16px;text-align:center}select{width:100%;padding:12px;border-radius:12px;margin-top:6px}button{background:#E11D48;color:#fff;border:none;padding:14px;width:100%;border-radius:14px;font-weight:800;font-size:17px;margin-top:16px}</style></head><body>
+<a class="back" href="index.html">← Back to Home</a>
+<div class="box"><h2>💍 Find Your Lifelong Partner</h2><p style="color:#ccc;margin:10px 0">Answer 3 questions!</p>
+<p style="text-align:left;margin-top:14px">1. Marriage type?</p><select id="q1"><option>Love Marriage ❤️</option><option>Arranged Marriage 👨‍👩‍👧</option><option>Love + Family Both 💍</option></select>
+<p style="text-align:left;margin-top:14px">2. What matters most?</p><select id="q2"><option>Kind Heart 💖</option><option>Good Job 💼</option><option>Good Family 👨‍👩‍👧</option><option>Fun & Understanding 😊</option></select>
+<p style="text-align:left;margin-top:14px">3. Where from?</p><select id="q3"><option>Same Country 🌍</option><option>Any Country 🌎</option><option>Same Culture 🛕</option></select>
+<button onclick="findPartner()">Show My Lifelong Partner ✨</button>
+<p id="partnerResult" style="margin-top:16px;font-weight:800;font-size:18px;line-height:1.4"></p></div>
+<script>function findPartner(){var types=["💖 Your Match: Kind, Caring Soulmate - LOVE + TRUST","🌍 Your Match: World Partner - Open-minded, Any Country - WORLD LOVE","👨‍👩‍👧 Your Match: Family-Loving Partner - FAMILY FOREVER","✨ Your Match: Best Friend + Life Partner - FRIENDSHIP FOREVER"];document.getElementById('partnerResult').innerText=types[Math.floor(Math.random()*types.length)];}</script>
+</body></html>
