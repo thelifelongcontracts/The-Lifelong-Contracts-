@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Will You Meet Your Soulmate? | Lifelong Contracts</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff5f7;margin:0;padding:20px;text-align:center}
+.box{max-width:420px;margin:20px auto;background:white;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+h1{color:#7c3aed;font-size:26px}
+input{width:90%;padding:13px;margin:10px 0;border:2px solid #e9d5ff;border-radius:12px;font-size:16px;text-align:center}
+button{width:95%;padding:14px;background:linear-gradient(135deg,#7c3aed,#ff4d8d);color:white;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
+#result{display:none;margin-top:20px;padding:20px;background:linear-gradient(135deg,#f3e8ff,#fff0f5);border-radius:15px}
+.big{font-size:38px;font-weight:bold;color:#7c3aed}
+a{color:#7c3aed;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>💜 When Will You Meet Your Soulmate?</h1>
+<p>Your soulmate is closer than you think...</p>
+<input id="name" placeholder="Your Name ✨">
+<input id="dob" type="date">
+<button onclick="calc()">Reveal When We Meet ❤️</button>
+<div id="result"></div>
+<p style="margin-top:20px"><a href="index.html">← Back to Home</a></p>
+</div>
+<script>
+function calc(){
+let name=document.getElementById('name').value.trim();
+let dob=document.getElementById('dob').value;
+if(!name||!dob){alert("Enter Name + Birth Date!");return;}
+let sum=0; for(let c of name) sum+=c.charCodeAt(0);
+let monthsAway=1+(sum%11); // 1 to 11 months
+let places=["at a Wedding","in College / School","through a Friend","on Instagram","at Work","at a Temple / Church","while Travelling","at a Party"];
+let place=places[sum%places.length];
+let letter=String.fromCharCode(65+(sum%26));
+let d=new Date(); d.setMonth(d.getMonth()+monthsAway);
+let monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let meetMonth=monthNames[d.getMonth()]+" "+d.getFullYear();
+document.getElementById('result').style.display='block';
+document.getElementById('result').innerHTML=
+`<div>✨ ${name}, Your Soulmate Is Coming ✨</div><br>
+<div class="big">In ${monthsAway} Months!</div>
+<div style="font-size:20px"><b>${meetMonth}</b></div><br>
+<div>You will meet ${place} 💕</div>
+<div style="margin-top:10px">Their Name Starts With: <b style="font-size:28px;color:#ff4d8d">${letter}</b></div><br>
+<div style="font-size:14px">Screenshot & send to your best friend! 📸</div>
+<div style="margin-top:15px"><a href="https://wa.me/?text=I will meet my soulmate in ${monthsAway} months! Check yours - Lifelong Contracts">Share on WhatsApp →</a></div>`;
+}
+</script>
+</body>
+</html>
