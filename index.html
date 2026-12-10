@@ -62,6 +62,23 @@
   <div class="nav"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="https://www.instagram.com/thelifelongcontracts">Instagram</a></div>
 </header>
 
+<!-- Relationship Age Calculator - NOW AT TOP -->
+<section style="padding:60px 20px;text-align:center;background:#2A0A22;border-radius:20px;margin:20px;">
+<h2 style="color:#fff;font-size:32px;">💍 How Long Have You Been Together?</h2>
+<p style="color:#E8C8D0;">Enter your love start date and see your Love Age!</p>
+<div style="max-width:400px;margin:20px auto;background:rgba(255,255,255,0.1);padding:25px;border-radius:18px;">
+<input type="text" id="n1" placeholder="Your Name" style="width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:10px;">
+<input type="text" id="n2" placeholder="Partner Name" style="width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:10px;">
+<input type="date" id="sDate" style="width:100%;padding:14px;border-radius:10px;border:none;">
+<button onclick="calcLove()" style="width:100%;padding:15px;border:none;border-radius:100px;background:#FF2E63;color:#fff;font-weight:800;margin-top:12px;">Calculate Our Love Age →</button>
+<div id="loveResult" style="display:none;background:#fff;color:#000;border-radius:12px;padding:15px;margin-top:15px;">
+<h3 id="loveTitle"></h3>
+<p id="loveBig" style="font-size:28px;font-weight:800;color:#FF2E63;"></p>
+<p id="loveDetails" style="color:#555;"></p>
+</div>
+</div>
+</section>
+
 <section class="hero">
   <div class="ring">💍</div>
   <h1>Your Soulmate Is <span>Already Written...</span><br>When Will You Meet Yours?</h1>
@@ -132,24 +149,6 @@ function reveal(){
   document.getElementById('result').style.display = 'block';
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
-</script>
-<!-- Relationship Age Calculator -->
-<section style="padding:60px 20px;text-align:center;background:#2A0A22;border-radius:20px;margin:20px;">
-<h2 style="color:#fff;font-size:32px;">💍 How Long Have You Been Together?</h2>
-<p style="color:#E8C8D0;">Enter your love start date and see your Love Age!</p>
-<div style="max-width:400px;margin:20px auto;background:rgba(255,255,255,0.1);padding:25px;border-radius:18px;">
-<input type="text" id="n1" placeholder="Your Name" style="width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:10px;">
-<input type="text" id="n2" placeholder="Partner Name" style="width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:10px;">
-<input type="date" id="sDate" style="width:100%;padding:14px;border-radius:10px;border:none;">
-<button onclick="calcLove()" style="width:100%;padding:15px;border:none;border-radius:100px;background:#FF2E63;color:#fff;font-weight:800;margin-top:12px;">Calculate Our Love Age →</button>
-<div id="loveResult" style="display:none;background:#fff;color:#000;border-radius:12px;padding:15px;margin-top:15px;">
-<h3 id="loveTitle"></h3>
-<p id="loveBig" style="font-size:28px;font-weight:800;color:#FF2E63;"></p>
-<p id="loveDetails" style="color:#555;"></p>
-</div>
-</div>
-</section>
-<script>
 function calcLove(){
 let s=document.getElementById('sDate').value;
 if(!s){alert('Select start date!');return;}
@@ -168,4 +167,4 @@ document.getElementById('loveResult').style.display='block';
 }
 </script>
 </body>
-  </html>
+ </html>
