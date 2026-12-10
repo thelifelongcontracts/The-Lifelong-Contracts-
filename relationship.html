@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relationship Age Calculator - The Lifelong Contracts</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;min-height:100vh;background:linear-gradient(180deg,#2A0A22,#4A0A22,#1A0518);text-align:center;padding:30px 20px}
+a{color:#FF8AA0;text-decoration:none;font-weight:700}
+h1{font-size:36px;line-height:1.2} h1 span{color:#FF8AA0}
+p{color:#E8C8D0;margin:10px 0 25px}
+.box{max-width:480px;margin:0 auto;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:22px;padding:30px;backdrop-filter:blur(10px)}
+label{font-size:14px;color:#FFC0D0;display:block;text-align:left;margin:10px 0 6px;font-weight:600}
+input{width:100%;padding:15px;border-radius:12px;border:none;font-size:16px;outline:none;margin-bottom:5px}
+button{width:100%;padding:16px;border:none;border-radius:100px;background:#FF2E63;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:15px}
+button:hover{background:#fff;color:#1A1A1A}
+#result{display:none;margin-top:20px;background:#fff;color:#1A1A1A;border-radius:16px;padding:20px}
+#result h2{font-size:22px;color:#FF2E63}
+#big{font-size:38px;font-weight:800;margin:10px 0}
+#details{color:#666;font-size:15px;line-height:1.7}
+#msg{margin-top:12px;font-weight:700;color:#FF2E63;font-size:16px}
+.footer{margin-top:30px;color:#C8A8B8;font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html">← Back to Home</a>
+<h1 style="margin-top:15px">💍 How Long Have<br><span>You Been Together?</span></h1>
+<p>Enter the day your love story started ✨</p>
+<div class="box">
+<label>Your Name ❤️</label>
+<input type="text" id="name1" placeholder="e.g. Ebin">
+<label>Partner's Name 💕</label>
+<input type="text" id="name2" placeholder="e.g. Eva">
+<label>When Did You Fall In Love? 📅</label>
+<input type="date" id="startDate">
+<button onclick="calcLove()">Calculate Our Love Age →</button>
+<div id="result">
+<h2 id="coupleTitle">Ebin ❤️ Eva</h2>
+<div id="big">0 Years</div>
+<div id="details"></div>
+<div id="msg"></div>
+</div>
+</div>
+<div class="footer">© 2026 The Lifelong Contracts - Made with ❤️<br><a href="https://instagram.com/thelifelongcontracts">Follow @thelifelongcontracts</a></div>
+<script>
+function calcLove(){
+let s=document.getElementById('startDate').value;
+if(!s){alert('Please select your start date!');return;}
+let n1=document.getElementById('name1').value.trim()||'You';
+let n2=document.getElementById('name2').value.trim()||'Your Love';
+let start=new Date(s), today=new Date();
+if(start>today){alert('That date is in future!');return;}
+let y=today.getFullYear()-start.getFullYear();
+let m=today.getMonth()-start.getMonth();
+let d=today.getDate()-start.getDate();
+if(d<0){m--; d+=30;}
+if(m<0){y--; m+=12;}
+let totalDays=Math.floor((today-start)/(1000*60*60*24));
+let totalMonths=y*12+m;
+document.getElementById('coupleTitle').innerText=n1+' ❤️ '+n2;
+document.getElementById('big').innerText=y+' Years '+m+' Months';
+document.getElementById('details').innerHTML='✨ '+totalMonths+' Months Together<br>✨ '+totalDays+' Days Together<br>✨ '+d+' Days in this month';
+let msg='';
+if(totalDays<30) msg='Just started! Your story is just beginning! 🌱';
+else if(totalDays<365) msg='Young love! Keep growing together! 🌸';
+else if(totalDays<1000) msg='Strong love! You survived 1000 days! 💪❤️';
+else msg='LIFELONG LOVE! This is truly a Lifelong Contract! 💍🔥';
+document.getElementById('msg').innerText=msg;
+document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+  </html>
