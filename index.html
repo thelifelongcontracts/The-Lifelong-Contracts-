@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lifelong Contracts | Not For A Date. For A Lifetime.</title>
+<meta name="description" content="Find Your Lifelong Partner. Check Your Marriage Date. The Lifelong Contracts - Not For A Date. For A Lifetime.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#0A1128;color:#fff;line-height:1.6}
+  a{text-decoration:none}
+  /* TOP BAR */
+  .topbar{background:#D4AF37;color:#0A1128;text-align:center;padding:8px;font-size:13px;font-weight:700;letter-spacing:.5px}
+  /* HEADER */
+  header{padding:20px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+  .logo{font-size:22px;font-weight:900;color:#D4AF37;letter-spacing:1px}
+  .logo span{color:#fff;font-size:13px;display:block;letter-spacing:2px;font-weight:400}
+  .nav a{color:#D6DCEF;margin-left:18px;font-size:14px;font-weight:600}
+  /* HERO */
+  .hero{text-align:center;padding:60px 20px 40px;background:radial-gradient(circle at 50% 20%,#1B2A52 0%,#0A1128 70%)}
+  .hero .ring{font-size:70px}
+  .hero h1{font-size:38px;line-height:1.2;margin:15px 0 10px}
+  .hero h1 span{color:#D4AF37}
+  .hero p{color:#C8CFE8;font-size:17px;max-width:600px;margin:0 auto}
+  .badge{display:inline-block;background:rgba(212,175,55,.15);border:1px solid #D4AF37;color:#D4AF37;padding:7px 18px;border-radius:20px;font-size:13px;margin-top:18px;font-weight:700}
+  /* CONTRACT CARD */
+  .card{max-width:550px;margin:30px auto;background:#fff;color:#111;border-radius:20px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center}
+  .card h2{font-size:24px;color:#0A1128}
+  .card p{color:#666;font-size:14px;margin:8px 0 20px}
+  input{width:100%;padding:14px;border:2px solid #E5E5E5;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
+  input:focus{border-color:#D4AF37}
+  select{width:100%;padding:14px;border:2px solid #E5E5E5;border-radius:12px;font-size:16px;margin-bottom:15px;background:#fff}
+  .btn{width:100%;background:#D4AF37;color:#0A1128;border:none;padding:15px;border-radius:30px;font-size:17px;font-weight:900;cursor:pointer}
+  .btn:hover{background:#C19A2E}
+  #result{display:none;margin-top:20px;background:#FFF8E1;border:2px dashed #D4AF37;border-radius:14px;padding:20px}
+  #result h3{color:#0A1128}
+  #result p{color:#333;font-size:15px}
+  .small{font-size:12px;color:#AAB3D1;margin-top:15px}
+  /* FEATURES */
+  .features{max-width:1000px;margin:50px auto;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:#111B3A;border:1px solid #2A3A6B;border-radius:16px;padding:25px;text-align:center}
+  .feat div{font-size:35px}
+  .feat h3{color:#D4AF37;margin:10px 0 5px;font-size:18px}
+  .feat p{color:#C8CFE8;font-size:14px}
+  /* STEPS */
+  .steps{max-width:800px;margin:20px auto;padding:0 20px 40px;text-align:center}
+  .steps h2{color:#D4AF37;font-size:26px;margin-bottom:20px}
+  .step{background:#111B3A;border-radius:14px;padding:18px;margin-bottom:12px;text-align:left;display:flex;gap:15px;align-items:center}
+  .num{background:#D4AF37;color:#0A1128;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+  /* FOOTER */
+  footer{text-align:center;padding:30px 20px;border-top:1px solid #2A3A6B;color:#8A94B5;font-size:13px}
+  footer a{color:#D4AF37;font-weight:700}
+  @media(max-width:700px){.features{grid-template-columns:1fr}.hero h1{font-size:30px}header{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">✨ 383+ Contracts Already Revealed - Check Yours Now ✨</div>
+
+<header>
+  <div class="logo">💍 THE LIFELONG CONTRACTS<span>NOT FOR A DATE. FOR A LIFETIME.</span></div>
+  <div class="nav"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="https://www.instagram.com/thelifelongcontracts">Instagram</a></div>
+</header>
+
+<!-- Relationship Age Calculator - NOW AT TOP -->
+<section style="padding:60px 20px;text-align:center;background:#2A0A22;border-radius:20px;margin:20px;">
+<h2 style="color:#fff;font-size:32px;">💍 How Long Have You Been Together?</h2>
+<p style="color:#E8C8D0;">Enter your love start date and see your Love Age!</p>
+<div style="max-width:400px;margin:20px auto;background:rgba(255,255,255,0.1);padding:25px;border-radius:18px;">
+<input type="text" id="n1" placeholder="Your Name" style="width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:10px;">
+<input type="text" id="n2" placeholder="Partner Name" style="width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:10px;">
+<input type="date" id="sDate" style="width:100%;padding:14px;border-radius:10px;border:none;">
+<button onclick="calcLove()" style="width:100%;padding:15px;border:none;border-radius:100px;background:#FF2E63;color:#fff;font-weight:800;margin-top:12px;">Calculate Our Love Age →</button>
+<div id="loveResult" style="display:none;background:#fff;color:#000;border-radius:12px;padding:15px;margin-top:15px;">
+<h3 id="loveTitle"></h3>
+<p id="loveBig" style="font-size:28px;font-weight:800;color:#FF2E63;"></p>
+<p id="loveDetails" style="color:#555;"></p>
+</div>
+</div>
+</section>
+
+<section class="hero">
+  <div class="ring">💍</div>
+  <h1>Your Soulmate Is <span>Already Written...</span><br>When Will You Meet Yours?</h1>
+  <p>Not a coincidence. Not luck. A contract written long before you met.<br>Find your Lifelong Partner. Check your Marriage Date.</p>
+  <div class="badge">💛 Love + Arranged • Whole World 🌍</div>
+
+  <div class="card">
+    <h2>✨ Reveal Your Contract</h2>
+    <p>Answer 3 questions. Get your Lifelong Contract instantly.</p>
+    <input id="name" type="text" placeholder="Enter Your Name...">
+    <select id="type">
+      <option>Love Marriage</option>
+      <option>Arranged Marriage</option>
+      <option>Both - Destiny Will Decide</option>
+    </select>
+    <select id="vibe">
+      <option>Your Dream Partner Is... Romantic & Caring</option>
+      <option>Your Dream Partner Is... Loyal & Supportive</option>
+      <option>Your Dream Partner Is... Funny & Adventurous</option>
+    </select>
+    <button class="btn" onclick="reveal()">REVEAL MY CONTRACT 💍</button>
+
+    <div id="result">
+      <h3 id="resTitle">💍 Your Contract Is Ready!</h3>
+      <p id="resText"></p>
+      <p style="font-size:13px;color:#888;margin-top:10px">Screenshot this & share to your Story! Tag <b>@thelifelongcontracts</b></p>
+    </div>
+    <p class="small">100% Free • No Sign Up • Just For Fun ✨</p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feat"><div>💍</div><h3>Lifelong Partner</h3><p>Not for a date. For a lifetime. Find the one written for you.</p></div>
+  <div class="feat"><div>📅</div><h3>Marriage Date</h3><p>Check when your contract says you will meet your soulmate.</p></div>
+  <div class="feat"><div>🌍</div><h3>Whole World</h3><p>Love + Arranged. Kerala to London to New York. Destiny has no borders.</p></div>
+</section>
+
+<section class="steps">
+  <h2>How It Works - 3 Steps</h2>
+  <div class="step"><div class="num">1</div><div><b>Enter Your Name</b><br><span style="color:#C8CFE8;font-size:14px">Type your name above. That's all we need.</span></div></div>
+  <div class="step"><div class="num">2</div><div><b>Reveal Your Contract</b><br><span style="color:#C8CFE8;font-size:14px">Your soulmate type + marriage timing will appear instantly.</span></div></div>
+  <div class="step"><div class="num">3</div><div><b>Share & Comment</b><br><span style="color:#C8CFE8;font-size:14px">Comment your NAME on Instagram @thelifelongcontracts to get a personal reveal.</span></div></div>
+  <a href="https://www.instagram.com/thelifelongcontracts" style="display:inline-block;background:#D4AF37;color:#0A1128;padding:13px 30px;border-radius:30px;font-weight:900;margin-top:10px">Follow on Instagram →</a>
+</section>
+
+<footer>
+  © 2026 The Lifelong Contracts. All Rights Reserved.<br>
+  <a href="privacy.html">Privacy Policy</a> • <a href="https://www.instagram.com/thelifelongcontracts">Instagram</a> • <a href="https://www.facebook.com/thelifelongcontracts">Facebook</a><br>
+  Not For A Date. For A Lifetime. 💍
+</footer>
+
+<script>
+function reveal(){
+  var name = document.getElementById('name').value.trim();
+  if(!name){ alert('Please enter your name 💍'); return; }
+  var type = document.getElementById('type').value;
+  var vibe = document.getElementById('vibe').value;
+  var years = [2026,2027,2027,2028,2028,2029];
+  var year = years[Math.floor(Math.random()*years.length)];
+  var msgs = [
+    "Your contract says - Your soulmate is closer than you think. You will meet in an unexpected place, and you will just KNOW.",
+    "Your contract is beautiful - A loyal, caring partner is written for you. Your story will start with friendship and become forever.",
+    "Destiny is already working - Your partner is someone you have already crossed paths with. The next meeting will change everything."
+  ];
+  var msg = msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('resTitle').innerText = "💍 " + name + ", Your Contract Is Ready!";
+  document.getElementById('resText').innerHTML = "<b>" + type + " • " + vibe + "</b><br><br>" + msg + "<br><br><b style='color:#B8860B'>✨ Your Marriage Window: " + year + "</b>";
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function calcLove(){
+let s=document.getElementById('sDate').value;
+if(!s){alert('Select start date!');return;}
+let start=new Date(s), today=new Date();
+let y=today.getFullYear()-start.getFullYear();
+let m=today.getMonth()-start.getMonth();
+let d=today.getDate()-start.getDate();
+if(d<0){m--; d+=30;} if(m<0){y--; m+=12;}
+let totalDays=Math.floor((today-start)/(1000*60*60*24));
+let n1=document.getElementById('n1').value||'You';
+let n2=document.getElementById('n2').value||'Your Love';
+document.getElementById('loveTitle').innerText=n1+' ❤️ '+n2;
+document.getElementById('loveBig').innerText=y+' Years '+m+' Months';
+document.getElementById('loveDetails').innerText=totalDays+' Days Together ❤️';
+document.getElementById('loveResult').style.display='block';
+}
+</script>
+</body>
+</html>
