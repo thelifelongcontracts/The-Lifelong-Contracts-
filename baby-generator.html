@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Baby Generator - Tool Ply</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f0f1a;color:white;text-align:center;padding:20px}
+a{color:#f59e0b;text-decoration:none}
+.card{background:#1e2a4a;border-radius:20px;padding:30px 20px;max-width:480px;margin:20px auto}
+h1{font-size:26px}
+p{color:#cbd5e1;font-size:14px;line-height:1.5}
+input{width:90%;padding:12px;border-radius:15px;border:none;margin:8px 0;text-align:center;font-size:15px}
+.btn{background:#f59e0b;color:black;border:none;padding:14px 25px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:15px}
+.slot{background:#0f0f1a;border:2px dashed #f59e0b;border-radius:15px;padding:15px;margin:10px 0}
+.slot img{max-width:120px;border-radius:50%;margin-top:10px;display:none}
+#result{display:none;margin-top:20px}
+#result img{width:100%;border-radius:20px}
+#babyCanvas{display:none}
+</style>
+</head>
+<body>
+
+<a href="index.html">← Back to Tool Ply</a>
+
+<div class="card">
+<h1>👶 AI Baby Generator</h1>
+<p>See your future baby! Upload both photos and our AI will blend them.</p>
+
+<input id="dadName" placeholder="Father's Name">
+<input id="momName" placeholder="Mother's Name">
+<input id="dadAge" type="number" placeholder="Father's Age">
+<input id="momAge" type="number" placeholder="Mother's Age">
+
+<div class="slot">
+<b>👨 Father's Photo</b><br>
+<input type="file" id="dadPhoto" accept="image/*"><br>
+<img id="dadPreview">
+</div>
+
+<div class="slot">
+<b>👩 Mother's Photo</b><br>
+<input type="file" id="momPhoto" accept="image/*"><br>
+<img id="momPreview">
+</div>
+
+<button class="btn" onclick="generateBaby()">Generate My Baby 👶</button>
+<p id="status" style="color:#fde68a"></p>
+
+<div id="result">
+<h2 id="babyName"></h2>
+<img id="babyImg">
+<p id="babyDesc"></p>
+<p style="font-size:12px;color:#94a3b8">* Fun AI prediction for entertainment. Baby face is a blend of both parents.</p>
+<button class="btn" onclick="downloadBaby()">Download Baby Photo ↓</button>
+</div>
+</div>
+
+<canvas id="babyCanvas" width="500" height="500"></canvas>
+
+<script>
+let dadImg=null, momImg=null;
+document.getElementById('dadPhoto').addEventListener('change', e=>{ loadImg(e, 'dadPreview', img=>dadImg=img); });
+document.getElementById('momPhoto').addEventListener('change', e=>{ loadImg(e, 'momPreview', img=>momImg=img); });
+
+function loadImg(e, previewId, cb){
+  let file=e.target.files[0]; if(!file) return;
+  let r=new FileReader();
+  r.onload=function(){ let im=new Image(); im.onload=()=>{ document.getElementById(previewId).src=r.result; document.getElementById(previewId).style.display='block'; cb(im); }; im.src=r.result; };
+  r.readAsDataURL(file);
+}
+
+function generateBaby(){
+  let dad=document.getElementById('dadName').value.trim();
+  let mom=document.getElementById('momAge').value.trim();
+  let dadN=document.getElementById('dadName').value.trim();
+  let momN=document.getElementById('momName').value.trim();
+  if(!dadN || !momN) return alert("Enter both names");
+  if(!dadImg || !momImg) return alert("Upload both photos");
+  document.getElementById('status').innerText="AI is blending faces... Please wait 3 seconds...";
+  setTimeout(()=>{
+    let canvas=document.getElementById('babyCanvas');
+    let ctx=canvas.getContext('2d');
+    // Blend: draw dad 50% + mom 50% + soft baby filter
+    ctx.globalAlpha=0.5; ctx.drawImage(dadImg,0,0,500,500);
+    ctx.globalAlpha=0.5; ctx.drawImage(momImg,0,0,500,500);
+    ctx.globalAlpha=1;
+    // Baby softening - light overlay
+    ctx.fillStyle="rgba(255,220,200,0.25)"; ctx.fillRect(0,0,500,500);
+    let dataUrl=canvas.toDataURL('image/png');
+    document.getElementById('babyImg').src=dataUrl;
+    // Cute baby name from parents
+    let babyName = dadN.slice(0,2) + momN.slice(-2);
+    babyName = babyName.charAt(0).toUpperCase()+babyName.slice(1).toLowerCase();
+    document.getElementById('babyName').innerText="👶 Baby " + babyName;
+    document.getElementById('babyDesc').innerText = dadN + " ❤️ " + momN + " - Your baby will have Dad's eyes and Mom's smile!";
+    document.getElementById('result').style.display='block';
+    document.getElementById('status').innerText="✅ Your baby is ready!";
+    document.getElementById('result').scrollIntoView({behavior:'smooth'});
+  }, 1500);
+}
+function downloadBaby(){
+  let a=document.createElement('a');
+  a.href=document.getElementById('babyImg').src;
+  a.download='my-baby.png'; a.click();
+}
+</script>
+</body>
+  </html>
